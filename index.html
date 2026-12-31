@@ -225,7 +225,6 @@
     pointer-events: none;
   }
 
-  /* Монетки */
   .coin {
     position: absolute;
     top: -18px;
@@ -325,15 +324,22 @@
 <div class="row" id="row"></div>
 
 <script>
-  /* ===== Данные ===== */
+  /* ===== Данные (в процентах + цель) ===== */
+  const MONTHLY_TOTAL = 28700;
+
   const JARS = [
-    { id: 'debt',    name: 'Долг',       monthly: 21036, goal: 105180 },
-    { id: 'sadaqa',  name: 'Садака',     monthly: 2870,  goal: 14350  },
-    { id: 'parents', name: 'Родителям',  monthly: 2870,  goal: 14350  },
-    { id: 'save',    name: 'Сбережения', monthly: 1922,  goal: 9610   }
+    { id: 'debt',    name: 'Долг',       pct: 73.3, goal: 105180 },
+    { id: 'sadaqa',  name: 'Садака',     pct: 10,   goal: 14350  },
+    { id: 'parents', name: 'Родителям',  pct: 10,   goal: 14350  },
+    { id: 'save',    name: 'Сбережения', pct: 6.7,  goal: 9610   }
   ];
 
-  const STORAGE_KEY = 'islamic_jars_progress_v2';
+  // Считаем точную месячную сумму из процентов
+  JARS.forEach(j => {
+    j.monthly = Math.round(MONTHLY_TOTAL * j.pct / 100);
+  });
+
+  const STORAGE_KEY = 'islamic_jars_progress_v3';
   let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
   let progress = saved.progress || {};
   let deadline = saved.deadline || '';
@@ -395,7 +401,7 @@
       </div>
 
       <div class="monthly">
-        ${jar.name}<br>${fmt(jar.monthly)}/мес
+        ${jar.name}<br>${jar.pct}% · ${fmt(jar.monthly)}/мес
       </div>
 
       <div class="jar-wrap">
