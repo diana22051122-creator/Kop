@@ -3,16 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Финансовые банки</title>
+<title>Мои банки</title>
 <style>
   :root {
-    --bg: #f6eae6;
     --bg-grad: linear-gradient(145deg, #f8eeeb 0%, #eedcd6 100%);
-    --card: #fff9f7;
-    --pink: #e8b4b8;
-    --pink-soft: #f3d6d8;
     --pink-dark: #c98b91;
-    --rose: #d99ca1;
     --text: #5a4345;
     --muted: #a68689;
     --glass: rgba(255, 250, 248, 0.72);
@@ -32,11 +27,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 18px 8px;
+    padding: 14px 8px;
     overflow-x: hidden;
   }
 
-  /* Мягкие декоративные пятна как на эстетичных скринах */
   body::before, body::after {
     content: "";
     position: fixed;
@@ -45,24 +39,51 @@
     z-index: -1;
     opacity: .55;
   }
-  body::before {
-    width: 260px; height: 260px;
-    background: #f5cdd1;
-    top: -80px; left: -90px;
-  }
-  body::after {
-    width: 300px; height: 300px;
-    background: #f1dcc9;
-    bottom: -110px; right: -110px;
+  body::before { width: 260px; height: 260px; background: #f5cdd1; top: -80px; left: -90px; }
+  body::after  { width: 300px; height: 300px; background: #f1dcc9; bottom: -110px; right: -110px; }
+
+  /* ===== Верхняя шапка с дедлайном ===== */
+  .top {
+    width: 100%;
+    max-width: 430px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 6px;
   }
 
-  h1 {
-    font-size: 17px;
-    font-weight: 600;
-    letter-spacing: .3px;
+  .deadline-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--glass);
+    border: 1px solid rgba(201,139,145,.35);
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 11px;
     color: #8a686b;
-    margin: 0 0 18px;
-    text-transform: lowercase;
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+  }
+
+  .deadline-box input[type="date"] {
+    border: none;
+    background: transparent;
+    font-size: 11px;
+    color: #7a5558;
+    font-weight: 600;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .days-left {
+    font-size: 11px;
+    font-weight: 700;
+    color: #c96a72;
+    background: rgba(255,255,255,.7);
+    padding: 2px 7px;
+    border-radius: 8px;
   }
 
   /* ===== Ряд из 4 банок ===== */
@@ -71,10 +92,10 @@
     flex-direction: row;
     justify-content: center;
     align-items: flex-end;
-    gap: 10px;
+    gap: 9px;
     width: 100%;
     max-width: 430px;
-    padding: 4px 2px 10px;
+    padding: 4px 2px 6px;
   }
 
   .slot {
@@ -85,13 +106,12 @@
     align-items: center;
   }
 
-  /* Подпись итоговой суммы + чёрточка сверху */
   .total-line {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .total-bar {
     width: 72%;
@@ -101,36 +121,35 @@
     margin-bottom: 4px;
   }
   .total-label {
-    font-size: 9px;
+    font-size: 8.5px;
     color: var(--muted);
-    line-height: 1.1;
+    line-height: 1.15;
     text-align: center;
-    min-height: 20px;
+    min-height: 24px;
     word-break: break-word;
   }
   .total-label b {
     display: block;
-    font-size: 10px;
+    font-size: 9.5px;
     color: #a26f75;
   }
 
-  /* Сумма, которую нужно вкладывать каждый месяц */
   .monthly {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 600;
     color: #9c7478;
     background: var(--glass);
     border: 1px solid rgba(201, 139, 145, 0.25);
     border-radius: 10px;
-    padding: 3px 5px;
+    padding: 3px 4px;
     text-align: center;
     width: 100%;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     line-height: 1.2;
     backdrop-filter: blur(6px);
   }
 
-  /* ===== Сама банка ===== */
+  /* ===== Банка ===== */
   .jar-wrap {
     position: relative;
     width: 100%;
@@ -153,7 +172,6 @@
     backdrop-filter: blur(4px);
   }
 
-  /* Горлышко банки */
   .jar::before {
     content: "";
     position: absolute;
@@ -165,7 +183,6 @@
     z-index: 4;
   }
 
-  /* Блик на стекле */
   .jar::after {
     content: "";
     position: absolute;
@@ -177,7 +194,6 @@
     pointer-events: none;
   }
 
-  /* Заполнение монетками */
   .fill {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -198,18 +214,18 @@
   }
 
   .jar-label {
-    position: relative;
+    position: absolute;
+    bottom: 6px; left: 0; right: 0;
     z-index: 6;
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     color: #7a5558;
     text-align: center;
-    padding: 2px 2px 0;
     text-shadow: 0 1px 2px rgba(255,255,255,.9);
-    margin-top: -1px;
+    pointer-events: none;
   }
 
-  /* Падающие монетки */
+  /* Монетки */
   .coin {
     position: absolute;
     top: -18px;
@@ -223,12 +239,9 @@
   }
   .coin::after {
     content: "₽";
-    position: absolute;
-    inset: 0;
+    position: absolute; inset: 0;
     display: flex; align-items: center; justify-content: center;
-    font-size: 8px;
-    font-weight: 700;
-    color: #9c6d22;
+    font-size: 8px; font-weight: 700; color: #9c6d22;
   }
   @keyframes fall {
     0% { transform: translateY(0) scale(.7) rotate(0deg); opacity: 0; }
@@ -236,21 +249,21 @@
     100% { transform: translateY(80px) scale(1) rotate(220deg); opacity: .2; }
   }
 
-  /* ===== Плашка ввода + ОК ===== */
+  /* ===== Плашка ввода + кнопки ===== */
   .input-row {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     width: 100%;
-    margin-top: 8px;
+    margin-top: 6px;
   }
   .amount-input {
     width: 100%;
     min-width: 0;
-    font-size: 11px;
-    padding: 5px 4px;
-    border-radius: 10px;
+    font-size: 10.5px;
+    padding: 4px 4px;
+    border-radius: 9px;
     border: 1px solid rgba(201,139,145,.45);
     background: #fff;
     color: var(--text);
@@ -262,76 +275,108 @@
   .amount-input::placeholder { color: #c9aeb0; font-weight: 400; }
   .amount-input:focus { border-color: var(--pink-dark); }
 
-  .ok-btn {
+  .btn-pair {
+    display: flex;
+    gap: 3px;
     width: 100%;
+  }
+
+  .ok-btn, .minus-btn {
+    flex: 1;
     border: none;
-    border-radius: 10px;
-    padding: 5px 0;
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: .4px;
-    color: #fff;
-    background: linear-gradient(145deg, #e3a7ac, #c98b91);
-    box-shadow: 0 3px 8px rgba(190,120,130,.35);
-    cursor: pointer;
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .ok-btn:active {
-    transform: scale(.96);
-    box-shadow: 0 1px 4px rgba(190,120,130,.35);
-  }
-
-  .hint {
-    margin-top: 14px;
+    border-radius: 9px;
+    padding: 4px 0;
     font-size: 10px;
-    color: #b39396;
-    text-align: center;
-    max-width: 340px;
-    line-height: 1.4;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: transform .12s ease;
   }
+  .ok-btn {
+    background: linear-gradient(145deg, #e3a7ac, #c98b91);
+    box-shadow: 0 2px 6px rgba(190,120,130,.3);
+  }
+  .minus-btn {
+    background: linear-gradient(145deg, #d9c3b0, #b89a84);
+    box-shadow: 0 2px 6px rgba(160,130,100,.25);
+  }
+  .ok-btn:active, .minus-btn:active { transform: scale(.95); }
 
-  /* Очень узкие экраны */
   @media (max-width: 360px) {
     .row { gap: 6px; }
-    .monthly { font-size: 8.5px; padding: 2px 3px; }
-    .total-label { font-size: 8px; }
-    .total-label b { font-size: 9px; }
-    .jar-label { font-size: 8.5px; }
-    .amount-input, .ok-btn { font-size: 9.5px; }
+    .monthly { font-size: 8px; padding: 2px 3px; }
+    .total-label { font-size: 7.5px; }
+    .total-label b { font-size: 8.5px; }
+    .jar-label { font-size: 8px; }
+    .amount-input, .ok-btn, .minus-btn { font-size: 9px; }
   }
 </style>
 </head>
 <body>
 
-<h1>мои банки · 5 месяцев</h1>
+<div class="top">
+  <div class="deadline-box">
+    <span>до</span>
+    <input type="date" id="deadline">
+    <span class="days-left" id="daysLeft">—</span>
+  </div>
+</div>
 
 <div class="row" id="row"></div>
-
-<div class="hint">Впиши сумму, которую закинула, и нажми «ок» — монетки упадут в банку. Прогресс сохраняется автоматически.</div>
 
 <script>
   /* ===== Данные ===== */
   const JARS = [
-    { id: 'debt',   name: 'Долг',      monthly: 21036, goal: 105180, color: '#e8b4b8' },
-    { id: 'sadaqa', name: 'Садака',    monthly: 2870,  goal: 14350,  color: '#f0c6a8' },
-    { id: 'parents',name: 'Родителям', monthly: 2870,  goal: 14350,  color: '#e6b7c3' },
-    { id: 'save',   name: 'Сбережения',monthly: 1922,  goal: 9610,   color: '#f2d0b4' }
+    { id: 'debt',    name: 'Долг',       monthly: 21036, goal: 105180 },
+    { id: 'sadaqa',  name: 'Садака',     monthly: 2870,  goal: 14350  },
+    { id: 'parents', name: 'Родителям',  monthly: 2870,  goal: 14350  },
+    { id: 'save',    name: 'Сбережения', monthly: 1922,  goal: 9610   }
   ];
 
-  const STORAGE_KEY = 'islamic_jars_progress_v1';
+  const STORAGE_KEY = 'islamic_jars_progress_v2';
+  let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  let progress = saved.progress || {};
+  let deadline = saved.deadline || '';
 
-  let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
   JARS.forEach(j => {
     if (typeof progress[j.id] !== 'number') progress[j.id] = 0;
   });
 
   function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress, deadline }));
   }
 
   function fmt(n) {
     return Math.round(n).toLocaleString('ru-RU') + ' ₽';
   }
+
+  /* ===== Дедлайн ===== */
+  const deadlineInput = document.getElementById('deadline');
+  const daysLeftEl = document.getElementById('daysLeft');
+
+  if (deadline) deadlineInput.value = deadline;
+
+  function updateDaysLeft() {
+    if (!deadline) {
+      daysLeftEl.textContent = '—';
+      return;
+    }
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const end = new Date(deadline + 'T00:00:00');
+    const diff = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+    if (diff > 0) daysLeftEl.textContent = diff + ' дн.';
+    else if (diff === 0) daysLeftEl.textContent = 'сегодня';
+    else daysLeftEl.textContent = 'прошло';
+  }
+
+  deadlineInput.addEventListener('change', () => {
+    deadline = deadlineInput.value;
+    save();
+    updateDaysLeft();
+  });
+
+  updateDaysLeft();
 
   /* ===== Отрисовка ===== */
   const row = document.getElementById('row');
@@ -344,8 +389,8 @@
       <div class="total-line">
         <div class="total-bar"></div>
         <div class="total-label">
-          итог:
-          <b id="total-${jar.id}">${fmt(progress[jar.id])}</b>
+          собрано:
+          <b id="total-${jar.id}">${fmt(progress[jar.id])} / ${fmt(jar.goal)}</b>
         </div>
       </div>
 
@@ -357,49 +402,48 @@
         <div class="jar" id="jar-${jar.id}">
           <div class="fill" id="fill-${jar.id}"></div>
         </div>
-        <div class="jar-label" style="position:absolute;bottom:6px;left:0;right:0;">${jar.name}</div>
+        <div class="jar-label">${jar.name}</div>
       </div>
 
       <div class="input-row">
         <input class="amount-input" id="input-${jar.id}" type="number" inputmode="numeric" placeholder="сумма" min="0">
-        <button class="ok-btn" data-id="${jar.id}">ок</button>
+        <div class="btn-pair">
+          <button class="ok-btn" data-id="${jar.id}" data-act="add">+</button>
+          <button class="minus-btn" data-id="${jar.id}" data-act="sub">−</button>
+        </div>
       </div>
     `;
     row.appendChild(slot);
   });
 
-  /* ===== Логика заполнения и монеток ===== */
+  /* ===== Обновление банки ===== */
   function updateJar(id) {
     const jar = JARS.find(j => j.id === id);
-    const val = progress[id];
+    const val = Math.max(0, progress[id]);
     const pct = Math.min(100, (val / jar.goal) * 100);
 
-    const fill = document.getElementById('fill-' + id);
-    fill.style.height = pct + '%';
-
-    const totalEl = document.getElementById('total-' + id);
-    totalEl.textContent = fmt(val);
+    document.getElementById('fill-' + id).style.height = pct + '%';
+    document.getElementById('total-' + id).textContent = fmt(val) + ' / ' + fmt(jar.goal);
   }
 
   function spawnCoins(id, count = 6) {
     const jarEl = document.getElementById('jar-' + id);
     if (!jarEl) return;
-
     for (let i = 0; i < count; i++) {
       const coin = document.createElement('div');
       coin.className = 'coin';
       coin.style.left = (20 + Math.random() * 50) + '%';
       coin.style.animationDelay = (i * 0.08) + 's';
       jarEl.appendChild(coin);
-
       setTimeout(() => coin.remove(), 1200);
     }
   }
 
-  /* ===== Обработка кнопки ОК ===== */
-  document.querySelectorAll('.ok-btn').forEach(btn => {
+  /* ===== Кнопки + и − ===== */
+  document.querySelectorAll('.ok-btn, .minus-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.id;
+      const act = btn.dataset.act;
       const input = document.getElementById('input-' + id);
       const amount = parseFloat(input.value);
 
@@ -408,33 +452,21 @@
         return;
       }
 
-      progress[id] += amount;
+      if (act === 'add') {
+        progress[id] += amount;
+        spawnCoins(id, Math.min(10, Math.max(4, Math.round(amount / 500))));
+      } else {
+        progress[id] = Math.max(0, progress[id] - amount);
+      }
+
       save();
       updateJar(id);
-
-      // монетки
-      spawnCoins(id, Math.min(10, Math.max(4, Math.round(amount / 500))));
-
       input.value = '';
     });
   });
 
-  /* ===== Инициализация при загрузке ===== */
+  /* ===== Инициализация ===== */
   JARS.forEach(j => updateJar(j.id));
-
-  /* ===== Сброс по долгому тапу на заголовке (для удобства) ===== */
-  let pressTimer;
-  const title = document.querySelector('h1');
-  title.addEventListener('touchstart', () => {
-    pressTimer = setTimeout(() => {
-      if (confirm('Сбросить весь прогресс?')) {
-        JARS.forEach(j => progress[j.id] = 0);
-        save();
-        JARS.forEach(j => updateJar(j.id));
-      }
-    }, 1500);
-  });
-  title.addEventListener('touchend', () => clearTimeout(pressTimer));
 </script>
 
 </body>
